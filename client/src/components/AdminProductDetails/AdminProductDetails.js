@@ -10,6 +10,7 @@ const ProductDetails = (props) => {
   const [productName, setProductName] = useState("");
   const [productPrice, setProductPrice] = useState(0);
   const [productDesc, setProductDesc] = useState("");
+  const [productImage, setProductImage]= useState(null)
 
   useEffect(() => {
     axios
@@ -19,6 +20,7 @@ const ProductDetails = (props) => {
         setProductName(data[0].name);
         setProductPrice(data[0].price);
         setProductDesc(data[0].description);
+
         setProductDetails(true);
       })
       .catch((err) => {
@@ -29,18 +31,44 @@ const ProductDetails = (props) => {
   }, []);
 
   const saveProduct = () => {
-    const productData = {
-      id: props.productId,
-      name: productName,
-      price: productPrice,
-      description: productDesc,
-    };
-    axios
-      .post(`${getBaseURL()}api/products/update`, { ...productData }) // Use the common base URL
-      .then((res) => {
-        console.log("Successful");
-      });
-  };
+  const formData = new FormData();
+  formData.append("id", props.productId);
+  formData.append("name", productName);
+  formData.append("price", productPrice);
+  formData.append("description", productDesc);
+
+  if (productImage) {
+    formData.append("image", productImage); // append the selected file
+  }
+
+  axios
+    .post(`${getBaseURL()}api/products/update`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    })
+    .then((res) => {
+      console.log("Successful");
+    })
+    .catch((err) => {
+      console.error("Error uploading product:", err);
+    });
+};
+
+
+  // const saveProduct = () => {
+  //   const productData = {
+  //     id: props.productId,
+  //     name: productName,
+  //     price: productPrice,
+  //     description: productDesc,
+  //     image:productImage,
+      
+  //   };
+  //   axios
+  //     .post(`${getBaseURL()}api/products/update`, { ...productData }) // Use the common base URL
+  //     .then((res) => {
+  //       console.log("Successful");
+  //     });
+  // };
 
   const handleBackClickToProductList = () => {
     props.onBackClick();
@@ -83,6 +111,7 @@ const ProductDetails = (props) => {
             }}
             placeholder="Description"
           ></input>
+          <input  type="file" accept="image/*" onChange={(e)=>{setProductImage(e.target.files[0])}}/>
           <button onClick={(e) => saveProduct()}>Save</button>
         </>
       ) : null}

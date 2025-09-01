@@ -45,9 +45,7 @@ const ShoppingCart = (props) => {
                     <td>{product.price * product.quantity}</td>
                     <td>
                       <button
-                        onClick={() =>
-                          props.removeProduct(product.productId)
-                        }
+                        onClick={() => props.removeProduct(product.productId)}
                       >
                         Remove
                       </button>

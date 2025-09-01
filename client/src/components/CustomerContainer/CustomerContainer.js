@@ -15,16 +15,16 @@ const CustomerContainer = (props) => {
       <div>
         {isProductsActive ? (
           <>
-            <button onClick={changeList}>Get My Past Orders</button>
+            {/* <button onClick={changeList}>Get My Past Orders</button> */}
             <div className="list-container">
-              <CustomerProductList />
+              {/* <CustomerProductList /> */}
             </div>
           </>
         ) : (
           <>
-            <button onClick={changeList}>Product List</button>
+            {/* <button onClick={changeList}>Product List</button> */}
             <div className="list-container">
-              <CustomerOrders />
+              {/* <CustomerOrders /> */}
             </div>
           </>
         )}

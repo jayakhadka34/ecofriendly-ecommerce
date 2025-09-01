@@ -50,3 +50,5 @@ ADD FOREIGN KEY (userId) REFERENCES users (userId);
 ALTER TABLE productsInOrder
 ADD FOREIGN KEY (orderId) REFERENCES orders (orderId),
 ADD FOREIGN KEY (productId) REFERENCES product (productId);
+
+alter table product add column image varchar(255);
